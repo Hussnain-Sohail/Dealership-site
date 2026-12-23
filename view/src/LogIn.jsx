@@ -17,6 +17,7 @@ function LogIn() {
     const sendRequest = async (event) => {
         try {
             const request = await fetch("http://localhost:3500", {
+                method: "POST",
                 headers: {
                     "Content-Type": "application/json",
                     "credentials": "include",
