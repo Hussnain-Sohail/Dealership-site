@@ -1,0 +1,47 @@
+#login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    min-width: 100vw;
+}
+
+#login {
+    width: 400px;
+    height: 350px;
+    border: 2px solid black;
+    border-radius: 10px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+
+    background-color: white;
+
+    box-shadow: 3px 3px 20px black, -3px -3px 20px black;
+}
+
+.input-field {
+    height: 30px;
+    width: 200px;
+}
+
+.input-field:hover {
+    border: 1px solid black;
+    border-radius: 10px;
+}
+
+#submit {
+    height: 40px;
+    width: 210px;
+    color: black;
+    background-color: rgb(69, 203, 247);
+    border-radius: 8px;
+    font-size: medium;
+}
+
+#submit:hover {
+    background-color: rgb(24, 189, 245);
+    font-size: large;
+}

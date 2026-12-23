@@ -1,0 +1,54 @@
+import { useState } from "react";
+import "./css/LogIn.css"
+
+function LogIn() {
+    const [name, setName] = useState('');
+    const [password, setPassword] = useState('');
+    const [result, setResult] = useState('');
+
+    const getName = (event) => {
+        setName(event.target.value);
+    }
+
+    const getPassword = (event) => {
+        setPassword(event.target.value);
+    }
+
+    const sendRequest = async (event) => {
+        try {
+            const request = await fetch("http://localhost:3500", {
+                headers: {
+                    "Content-Type": "application/json",
+                    "credentials": "include",
+                },
+                body: JSON.stringify(name, password),
+            });
+
+            const response = await request.json();
+            setResult(response.message);
+        }
+        catch (error) {
+            console.error(error);
+            setResult("Could not send request");
+        }
+    }
+
+    return (
+        <div id="login-container">
+            <div id="login">
+                <h1>Log In</h1>
+                <h1>Welcome Back</h1>
+
+                <input type="text" onChange={getName} required placeholder="Enter Name" className="input-field" /><br />
+
+                <input type="text" onChange={getPassword} required placeholder="Enter Password" className="input-field" /><br />
+
+                <button onClick={sendRequest} id="submit">Send Request</button>
+
+                {result.length !== 0 && <h3>{result}</h3>}
+            </div>
+        </div >
+    )
+}
+
+export default LogIn
