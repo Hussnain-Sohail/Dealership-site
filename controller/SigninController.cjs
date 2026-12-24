@@ -1,10 +1,10 @@
 const jwt = require("jsonwebtoken");
-const bcrypt = require("bcryptjs");
+const bcrypt = require("bcrypt");
 const User = require("../model/UserSchema.cjs");
 const z = require('zod');
 
 const userData = z.object({
-  Name: z.string(),
+  name: z.string(),
   age: z.number().min(18),
   password: z.string().min(6),
 })
@@ -16,9 +16,9 @@ async function SingUp(req, res) {
       return res.status(400).json({ message: validData.error.issues[0].message })
     }
 
-    const checkDuplicate = await User.findOne({ Name: validData.data.Name });
+    const checkDuplicate = await User.findOne({ Name: validData.data.name });
     if (checkDuplicate)
-      return res.json({ message: `Username ${validData.data.Name} already exists` });
+      return res.json({ message: `Username ${validData.data.name} already exists` });
 
     const HashedPassword = await bcrypt.hash(validData.data.password, 10);
     const NewUser = new User({
@@ -30,12 +30,12 @@ async function SingUp(req, res) {
     await NewUser.save();
 
     const AccessToken = jwt.sign(
-      { Name: validData.data.Name },
+      { Name: validData.data.name },
       process.env.ACCESS_TOKEN_SECRET,
       { expiresIn: "60s" },
     );
     const RefreshToken = jwt.sign(
-      { Name: validData.data.Name },
+      { Name: validData.data.name },
       process.env.REFRESH_TOKEN_SECRET,
       { expiresIn: "5m" },
     );
@@ -45,7 +45,7 @@ async function SingUp(req, res) {
       maxAge: 5 * 60 * 1000,
     });
     return res.json({
-      message: `Account for ${Name} created successfully`,
+      message: `Account created successfully`,
       AccessToken,
     });
   } catch (error) {
