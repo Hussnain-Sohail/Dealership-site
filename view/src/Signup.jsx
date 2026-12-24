@@ -21,13 +21,13 @@ function Signup() {
 
     const sendRequest = async (event) => {
         try {
-            const request = await fetch("http://localhost:3500", {
+            const request = await fetch("http://localhost:3500/signup", {
                 method: "POST",
+                credentials: "include",
                 headers: {
                     "Content-Type": "application/json",
-                    "credentials": "include",
                 },
-                body: JSON.stringify(name, age, password),
+                body: JSON.stringify({ name, age, password }),
             });
 
             const response = await request.json();
