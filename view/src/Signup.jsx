@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useState, useContext } from "react";
+import { tokenProvider } from "./TokenProvider";
 import "./css/Signup.css"
 
 function Signup() {
@@ -6,6 +7,7 @@ function Signup() {
     const [age, setAge] = useState(0);
     const [password, setPassword] = useState('');
     const [result, setResult] = useState('');
+    const { setToken } = useContext(tokenProvider);
 
     const getName = (event) => {
         setName(event.target.value);
@@ -32,6 +34,7 @@ function Signup() {
 
             const response = await request.json();
             setResult(response.message);
+            setToken(response.accessToken);
         }
         catch (error) {
             console.error(error);

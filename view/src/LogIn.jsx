@@ -1,10 +1,12 @@
-import { useState } from "react";
+import { useState, useContext } from "react";
+import { tokenProvider } from "./TokenProvider";
 import "./css/LogIn.css"
 
 function LogIn() {
     const [name, setName] = useState('');
     const [password, setPassword] = useState('');
     const [result, setResult] = useState('');
+    const { setToken } = useContext(tokenProvider);
 
     const getName = (event) => {
         setName(event.target.value);
@@ -16,17 +18,18 @@ function LogIn() {
 
     const sendRequest = async (event) => {
         try {
-            const request = await fetch("http://localhost:3500", {
+            const request = await fetch("http://localhost:3500/login", {
                 method: "POST",
+                credentials: "include",
                 headers: {
                     "Content-Type": "application/json",
-                    "credentials": "include",
                 },
-                body: JSON.stringify(name, password),
+                body: JSON.stringify({ name, password }),
             });
 
             const response = await request.json();
             setResult(response.message);
+            setToken(response.accessToken);
         }
         catch (error) {
             console.error(error);
