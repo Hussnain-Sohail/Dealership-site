@@ -31,7 +31,7 @@ async function SingUp(req, res) {
 
     await NewUser.save();
 
-    const AccessToken = jwt.sign(
+    const accessToken = jwt.sign(
       { Name: validData.data.name },
       process.env.ACCESS_TOKEN_SECRET,
       { expiresIn: "60s" },
@@ -49,7 +49,7 @@ async function SingUp(req, res) {
 
     return res.json({
       message: `Account created successfully`,
-      AccessToken,
+      accessToken: accessToken,
     });
   } catch (error) {
     console.error(error);
