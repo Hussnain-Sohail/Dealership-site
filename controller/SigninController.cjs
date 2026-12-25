@@ -21,12 +21,14 @@ async function SingUp(req, res) {
       return res.json({ message: `Username ${validData.data.name} already exists` });
 
     const HashedPassword = await bcrypt.hash(validData.data.password, 10);
+
     const NewUser = new User({
-      Name: validData.data.Name,
+      Name: validData.data.name,
       Age: validData.data.age,
       Password: HashedPassword,
       AccountCreatedAt: new Date().toLocaleDateString(),
     });
+
     await NewUser.save();
 
     const AccessToken = jwt.sign(
@@ -44,6 +46,7 @@ async function SingUp(req, res) {
       httpOnly: true,
       maxAge: 5 * 60 * 1000,
     });
+
     return res.json({
       message: `Account created successfully`,
       AccessToken,
