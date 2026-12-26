@@ -6,10 +6,10 @@ const express = require("express");
 const Bike = require("../model/BikeSchema.cjs");
 const User = require('../model/UserSchema.cjs');
 const Order = require('../model/OrderSchema.cjs');
-const bcrypt = require('bcryptjs');
+const bcrypt = require('bcrypt');
 const mongoose = require('mongoose');
 const z = require('zod');
-const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
+// const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
 
 const bikeData = z.object({
   companyName: z.string(),
@@ -21,54 +21,24 @@ const bikeData = z.object({
 
 async function FetchBikes(req, res) {
   try {
-    const { Company } = req.body;
-    if (!Company) {
-      return res.json({ message: "Please select company first", Bikes: [] });
-    }
-    const Bikes = await Bike.find({ Company: Company });
-    if (!Bikes)
-      return res.json({ message: "Company not found !" });
-    res.json({ Bikes: Bikes, message: "" });
+    const bikes = Bike.aggregate(
+      { $sample: { size: 10 } }
+    );
+
+    if (bikes.length > 0)
+      res.status(200).json({ message: '', bikes: bikes });
+    else
+      res.status(200).json({ message: 'empty', bikes: [] });
   } catch (error) {
     console.error(error);
+    res.status(500).json({ message: "Server error", bikes: [] });
   }
 }
 
-async function FindBike(req, res) {
-  try {
-    const { companyName, bikeName } = req.body;
-    if (!companyName || !bikeName)
-      return res.json({
-        message: "All fields are required to search for bike",
-      });
 
-    const FindBike = await Bike.findOne({
-      Company: companyName,
-      Name: bikeName,
-    });
-
-    if (!FindBike)
-      return res.json({
-        message: `No matching results for ${companyName} ${bikeName}`,
-      });
-
-    return res.json({ FindBike: FindBike });
-  } catch (error) {
-    console.error(error);
-  }
-}
 
 async function BikeDetails(req, res) {
-  const { Company, Name } = req.body;
-  if (!Company || !Name)
-    return res.json({ message: 'Could not fetch bike' });
 
-  const bike = await Bike.findOne({ Company: Company, Name: Name });
-
-  if (!bike)
-    return res.json({ message: 'Could not fetch bike' });
-
-  return res.json({ bike: bike });
 }
 
 async function verfiyRequestData(req, res) {
@@ -121,35 +91,35 @@ async function verfiyRequestData(req, res) {
   return data;
 }
 
-async function stripeHandler(req, res) {
-  const data = await verfiyRequestData(req, res);
-  if (!data.valid)
-    return;
+// async function stripeHandler(req, res) {
+//   const data = await verfiyRequestData(req, res);
+//   if (!data.valid)
+//     return;
 
-  const stripeSession = await stripe.checkout.sessions.create({
-    payment_method_types: ['card'],
-    mode: 'payment',
-    line_items: [{
-      price_data: {
-        currency: 'usd',
-        product_data: {
-          name: `${data.bike.Company} ${data.bike.Name}`
-        },
-        unit_amount: data.bike.Price * 100
-      },
-      quantity: 1,
-    }],
-    metadata: {
-      bikeId: data.bike._id.toString(),
-      userId: data.user._id.toString(),
-    },
-    success_url: process.env.SUCCESS_URL,
-    cancel_url: process.env.CANCEL_URL,
-  });
+//   const stripeSession = await stripe.checkout.sessions.create({
+//     payment_method_types: ['card'],
+//     mode: 'payment',
+//     line_items: [{
+//       price_data: {
+//         currency: 'usd',
+//         product_data: {
+//           name: `${data.bike.Company} ${data.bike.Name}`
+//         },
+//         unit_amount: data.bike.Price * 100
+//       },
+//       quantity: 1,
+//     }],
+//     metadata: {
+//       bikeId: data.bike._id.toString(),
+//       userId: data.user._id.toString(),
+//     },
+//     success_url: process.env.SUCCESS_URL,
+//     cancel_url: process.env.CANCEL_URL,
+//   });
 
-  res.status(200).json({ message: '', stripeURL: stripeSession.url });
-  return stripeSession;
-}
+// res.status(200).json({ message: '', stripeURL: stripeSession.url });
+// return stripeSession;
+// }
 
 async function PurchaseBike(req, res) {
   const session = await mongoose.startSession();
@@ -211,4 +181,4 @@ async function PurchaseBike(req, res) {
     return res.status(500).json({ message: 'Could not place order' });
   }
 }
-module.exports = { FetchBikes, FindBike, BikeDetails, PurchaseBike };
+module.exports = { FetchBikes, BikeDetails, PurchaseBike };

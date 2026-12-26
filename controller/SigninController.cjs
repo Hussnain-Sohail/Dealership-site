@@ -18,7 +18,7 @@ async function SingUp(req, res) {
 
     const checkDuplicate = await User.findOne({ Name: validData.data.name });
     if (checkDuplicate)
-      return res.json({ message: `Username ${validData.data.name} already exists` });
+      return res.status(401).json({ message: `Username ${validData.data.name} already exists` });
 
     const HashedPassword = await bcrypt.hash(validData.data.password, 10);
 

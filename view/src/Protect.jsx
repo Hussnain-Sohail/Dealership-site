@@ -5,12 +5,12 @@ import { tokenProvider } from "./TokenProvider";
 function Protect({ children }) {
     const [authorized, setAuthorized] = useState(false);
 
-    const { token, setToken } = useContext(tokenProvider);
+    let { token, setToken } = useContext(tokenProvider);
     const getNewAccessToken = async () => {
         try {
             // already have a valid token no need to send request
             if (token)
-                authorized = true;
+                setAuthorized(true)
             else {
                 const request = await fetch("http://localhost:3500/newaccesstoken", {
                     method: "POST",

@@ -1,4 +1,5 @@
 import { useState, useContext } from "react";
+import { useNavigate } from "react-router-dom"
 import { tokenProvider } from "./TokenProvider";
 import "./css/Signup.css"
 
@@ -8,6 +9,7 @@ function Signup() {
     const [password, setPassword] = useState('');
     const [result, setResult] = useState('');
     const { setToken } = useContext(tokenProvider);
+    const navigate = useNavigate();
 
     const getName = (event) => {
         setName(event.target.value);
@@ -33,8 +35,12 @@ function Signup() {
             });
 
             const response = await request.json();
-            setResult(response.message);
-            setToken(response.accessToken);
+            if (request.ok) {
+                setResult(response.message);
+                setToken(response.accessToken);
+                setTimeout(() => { navigate("/mainpage"); }, 1000)
+            } else
+                setResult(response.message);
         }
         catch (error) {
             console.error(error);
