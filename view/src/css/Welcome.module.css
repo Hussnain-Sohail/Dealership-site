@@ -9,7 +9,7 @@
 
 }
 
-#welcome-container {
+#welcome_container {
     display: flex;
     align-items: center;
     flex-direction: column;
@@ -23,7 +23,7 @@
     box-shadow: 3px 3px 10px black, -3px -3px 10px black;
 }
 
-.link-button {
+.link_button {
     width: 250px;
     height: 50px;
 
@@ -37,6 +37,6 @@
     border-radius: 10px;
 }
 
-.link-button:hover {
+.link_button:hover {
     background-color: rgb(24, 189, 245);
 }

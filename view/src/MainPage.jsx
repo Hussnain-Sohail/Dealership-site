@@ -1,5 +1,6 @@
 import { useState } from "react"
 import { Link } from "react-router-dom"
+import styles from "./css/MainPage.module.css"
 
 function MainPage() {
 
@@ -32,20 +33,27 @@ function MainPage() {
 
 
     return (
-        <div>
-            <div id="user-operations">
+        <div id={styles.container}>
+            <div id={styles.menu}>
+                <div id={styles.user_operations}>
+                    <h1>Menu</h1>
+                    <h3>My Account</h3>
+                    <h3>My Orders</h3>
+                    <h3>Cart</h3>
+                    <h3>Log Out</h3>
+                </div>
             </div>
 
-            <div id="bikes">
+            <div id={styles.bike}>
                 {result && <h1>{result}</h1>}
 
                 {bikes.map((bike, index) => {
-                    <div className="bike-card" id={index}>
+                    <div className={styles.bike_card} id={index}>
                         <img src={bike.Image_Public_URL} alt="Bike Image" />
                         <p>Company: {bike.Company}</p>
                         <p>Name: {bike.Name}</p>
                         <Link to={`/bike-name/${bike.Name}`}>
-                            <button>See more</button>
+                            <button className={styles.button}>See more</button>
                         </Link>
                     </div>
                 })};

@@ -1,7 +1,7 @@
 import { useState, useContext } from "react";
 import { useNavigate } from "react-router-dom"
 import { tokenProvider } from "./TokenProvider";
-import "./css/Signup.css"
+import styles from "./css/Signup.module.css"
 
 function Signup() {
     const [name, setName] = useState('');
@@ -49,18 +49,18 @@ function Signup() {
     }
 
     return (
-        <div id="signin-container">
-            <div id="signin">
+        <div id={styles.signin_container}>
+            <div id={styles.signin}>
                 <h1>Sign Up</h1>
                 <h1>Welcome</h1>
 
-                <input type="text" onChange={getName} required placeholder="Enter Name" className="input-field" /><br />
+                <input type="text" onChange={getName} required placeholder="Enter Name" className={styles.input_field} /><br />
 
-                <input type="number" onChange={getAge} required min={18} placeholder="Enter Age" className="input-field" /><br />
+                <input type="number" onChange={getAge} required min={18} placeholder="Enter Age" className={styles.input_field} /><br />
 
-                <input type="text" onChange={getPassword} required placeholder="Enter Password" className="input-field" /><br />
+                <input type="text" onChange={getPassword} required placeholder="Enter Password" className={styles.input_field} /><br />
 
-                <button onClick={sendRequest} id="submit">Send Request</button>
+                <button onClick={sendRequest} id={styles.submit}>Send Request</button>
 
                 {result.length !== 0 && <h3>{result}</h3>}
             </div>

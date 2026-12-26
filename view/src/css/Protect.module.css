@@ -1,0 +1,38 @@
+#parent {
+    min-height: 100vh;
+    min-width: 100vw;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+}
+
+#container {
+    margin-top: 40px;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    width: 400px;
+    height: 300px;
+    border: 2px solid black;
+    border-radius: 10px;
+
+    box-shadow: 3px 3px 10px black, -3px -3px 10px black;
+}
+
+#protect_button {
+    margin-top: 40px;
+
+    width: 300px;
+    height: 50px;
+
+    border: 3px solid black;
+    border-radius: 10px;
+    font-size: medium;
+    background-color: rgb(69, 203, 247);
+    color: black;
+}
+
+#protect_button:hover {
+    background-color: rgb(24, 189, 245);
+    font-size: large;
+}

@@ -1,4 +1,4 @@
-#signin-container {
+#login_container {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -6,9 +6,9 @@
     min-width: 100vw;
 }
 
-#signin {
+#login {
     width: 400px;
-    height: 450px;
+    height: 350px;
     border: 2px solid black;
     border-radius: 10px;
 
@@ -22,12 +22,12 @@
     box-shadow: 3px 3px 20px black, -3px -3px 20px black;
 }
 
-.input-field {
+.input_field {
     height: 30px;
     width: 200px;
 }
 
-.input-field:hover {
+.input_field:hover {
     border: 1px solid black;
     border-radius: 10px;
 }

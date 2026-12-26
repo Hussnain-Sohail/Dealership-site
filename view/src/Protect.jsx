@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom"
 import { useContext, useEffect, useState } from "react";
 import { tokenProvider } from "./TokenProvider";
+import styles from "./css/Protect.module.css"
 
 function Protect({ children }) {
     const [authorized, setAuthorized] = useState(false);
@@ -34,10 +35,10 @@ function Protect({ children }) {
     }
     useEffect(() => {
         getNewAccessToken();
-    }
+    }, []
     );
 
-    return authorized === true ? children : <div id="container"><h1>OOPS!</h1><h1>Access Denied</h1><Link to='/'><button>Click to go back</button></Link></div>
+    return authorized === true ? children : <div id={styles.parent}><div id={styles.container}><h1>OOPS!</h1><h1>Access Denied</h1><Link to='/'><button id={styles.protect_button}>Click to go back</button></Link></div></div>
 }
 
 export default Protect

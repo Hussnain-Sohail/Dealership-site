@@ -1,18 +1,19 @@
 import { Link } from "react-router-dom"
-import "./css/Welcome.css"
+import styles from "./css/Welcome.module.css"
+
 function Welcome() {
     return (
-        <div id="container">
-            <div id="welcome-container">
+        <div id={styles.container}>
+            <div id={styles.welcome_container}>
                 <h1>Welcome</h1>
                 <h1>Please Select</h1>
 
                 <Link to="/signup">
-                    <button className="link-button">Sign Up</button>
+                    <button className={styles.link_button}>Sign Up</button>
                 </Link>
                 <p>OR</p>
                 <Link to="/login">
-                    <button className="link-button">Log In</button>
+                    <button className={styles.link_button}>Log In</button>
                 </Link>
 
             </div>
