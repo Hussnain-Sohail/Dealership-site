@@ -2,7 +2,7 @@ const jwt = require("jsonwebtoken");
 
 async function ServerSideSecurity(req, res, next) {
   try {
-    const AuthHeader = req.headers["authorization"];
+    const AuthHeader = req.headers.authorization;
     if (!AuthHeader) {
       return res.status(403).json({ message: "No token" });
     }
