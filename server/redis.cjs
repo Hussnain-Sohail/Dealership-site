@@ -1,8 +1,8 @@
-const { createClient } = require('redis');
+const { Redis } = require("@upstash/redis");
 
-const client = createClient({
-    url: 'redis://localhost:6379',
+const client = new Redis({
+    url: process.env.REDIS_URL,
+    token: process.env.REDIS_TOKEN,
 });
-
 
 module.exports = client;
