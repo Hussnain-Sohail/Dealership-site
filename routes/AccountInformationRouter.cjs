@@ -13,6 +13,6 @@ AccountInformationRouter.post('/myaccount/myorders', ServerSideSecurity, SeeMyOr
 
 AccountInformationRouter.post('/myaccount/logout', ServerSideSecurity, Logout);
 
-AccountInformationRouter.delete('/myaccount/deleteaccount', ServerSideSecurity, DeleteAccount);
+AccountInformationRouter.delete('/myaccount/delete', ServerSideSecurity, DeleteAccount);
 
 module.exports = AccountInformationRouter;
