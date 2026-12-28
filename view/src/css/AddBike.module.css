@@ -1,0 +1,33 @@
+#container {
+    min-height: 80vh;
+    min-width: 100vw;
+    display: flex;
+    align-items: flex-start;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 20px;
+
+}
+
+.input {
+    width: 300px;
+    height: 30px;
+    border: 2px solid black;
+    border-radius: 4px;
+}
+
+
+
+#button {
+    height: 40px;
+    width: 210px;
+    color: black;
+    background-color: rgb(69, 203, 247);
+    border-radius: 8px;
+    font-size: medium;
+}
+
+#button:hover {
+    background-color: rgb(24, 189, 245);
+    font-size: large;
+}

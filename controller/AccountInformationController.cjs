@@ -10,7 +10,7 @@ async function AccountInformationController(req, res) {
     if (!account)
       res.status(401).json({ message: "Account not found", account: null });
     else
-      res.status(200).json({ message: "", account: account });
+      res.status(200).json({ message: "", account: account, isAdmin: account.Role === "admin" });
 
   } catch (error) {
     console.error(error);

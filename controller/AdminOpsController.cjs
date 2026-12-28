@@ -3,7 +3,7 @@ const path = require('path');
 require('dotenv').config({ path: '../server/.env' });
 const User = require('../model/UserSchema.cjs');
 const Bike = require('../model/BikeSchema.cjs');
-const bcrypt = require('bcryptjs');
+const bcrypt = require('bcrypt');
 const z = require('zod');
 
 const bikeData = z.object({
@@ -15,6 +15,7 @@ const bikeData = z.object({
     engine: z.string(),
     unitsAvailable: z.number(),
     imagePath: z.string(),
+    password: z.string(),
 })
 
 cloudinary.config({
@@ -23,15 +24,6 @@ cloudinary.config({
     api_secret: process.env.CLOUD_API_SECRET
 });
 
-async function AdminCheck(user) {
-    try {
-        return user.Role === 'admin';
-    }
-    catch (error) {
-        console.error(error);
-        return false;
-    }
-}
 async function AddNewBike(req, res) {
     try {
         validData = bikeData.safeParse(req.body);
@@ -43,10 +35,13 @@ async function AddNewBike(req, res) {
         const findUser = await User.findOne({ Name: req.user.Name });
         if (!findUser)
             return res.status(403).json({ message: 'User not found. Access denied' });
-        else if (!(await AdminCheck(findUser))) {
-            console.log(`user role ${findUser.Role}`);
-            return res.status(403).json({ message: 'Access denied only admin can add or remove a bike' });
+        else if (!(findUser.Role === "admin")) {
+            return res.status(403).json({ message: 'Access denied only admins can add or remove a bike' });
         }
+
+        const checkPassword = await bcrypt.compare(findUser.Password, validData.data.Password);
+        if (!checkPassword)
+            return res.status(403).json({ message: "Invalid Password. Access forbidden" });
 
         const checkDuplicateBike = await Bike.findOne({ Company: validData.data.companyName, Name: validData.data.bikeName });
         if (checkDuplicateBike)
@@ -88,7 +83,7 @@ async function RemoveBike(req, res) {
         if (!findUser) {
             return res.status(403).json({ message: "User not found access forbidden" });
         }
-        else if (!await (AdminCheck(findUser))) {
+        else if (!(findUser.Role === "admin")) {
             return res.status(403).json({ message: "User role is not admin access forbidden" });
         }
 
@@ -110,4 +105,5 @@ async function RemoveBike(req, res) {
         return res.status(500).json({ message: 'Internal server error' });
     }
 }
+
 module.exports = { AddNewBike, RemoveBike };            

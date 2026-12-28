@@ -1,5 +1,5 @@
 import { useState, useContext, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { tokenProvider } from "./TokenProvider";
 import styles from "./css/MyAccount.module.css"
 
@@ -7,6 +7,7 @@ function MyAccount() {
     const [account, setAccount] = useState(null);
     const [result, setResult] = useState("");
     const [deleteAccount, setDeleteAccount] = useState(false);
+    const [isAdmin, setIsAdmin] = useState(false);
     const [deleteResult, setDeleteResult] = useState("");
     const [name, setName] = useState("");
     const [password, setPassword] = useState("");
@@ -41,6 +42,7 @@ function MyAccount() {
                 const response = await request.json();
                 setResult(response.message);
                 setAccount(response.account);
+                setIsAdmin(response.isAdmin);
             }
         }
         catch (error) {
@@ -91,6 +93,7 @@ function MyAccount() {
                     <h3>Account Created On: {account.AccountCreatedAt}</h3>
                     <h3>Total orders: {account.Orders.length}</h3>
                     <button onClick={() => setDeleteAccount(true)} className={styles.button}>Delete Account</button><br />
+                    {isAdmin && <Link to="/admin/panel"><button className={styles.button}>Admin Panel</button><br /></Link>}
 
                     {deleteAccount && <input className={styles.input} type="text" placeholder="Enter Name" onChange={getName} required />}
                     <br />

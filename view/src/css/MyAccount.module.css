@@ -1,0 +1,58 @@
+#parent {
+    min-height: 100vh;
+    min-width: 100vw;
+
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    padding-top: 30px;
+}
+
+#container {
+    width: 400px;
+    min-height: 300px;
+    border: 2px solid black;
+    border-radius: 10px;
+
+    padding-left: 30px;
+    padding-bottom: 20px;
+
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+
+    box-shadow: 3px 3px 10px black, -3px -3px 10px black;
+
+}
+
+.input {
+    width: 290px;
+    height: 30px;
+
+    border: 1px solid black;
+    border-radius: 3px;
+
+    margin-top: 3px;
+    margin-bottom: 3px;
+}
+
+.input:hover {
+    border: 3px solid black;
+    border-radius: 8px;
+}
+
+.button {
+    width: 300px;
+    height: 40px;
+    font-size: medium;
+    color: black;
+    background-color: rgb(69, 203, 247);
+    border-radius: 8px;
+    margin-top: 3px;
+    margin-bottom: 3px;
+}
+
+.button:hover {
+    background-color: rgb(24, 189, 245);
+    font-size: large;
+}

@@ -1,0 +1,33 @@
+#parent {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    margin-top: 20px;
+}
+
+#container {
+    min-height: 300px;
+    width: 400px;
+    border: 2px solid black;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    box-shadow: 3px 3px 10px black, -3px -3px 10px black;
+}
+
+.button {
+    margin-top: 10px;
+    margin-bottom: 10px;
+    height: 40px;
+    width: 300px;
+    color: black;
+    background-color: rgb(69, 203, 247);
+    border-radius: 8px;
+    font-size: medium;
+}
+
+.button:hover {
+    background-color: rgb(24, 189, 245);
+    font-size: large;
+}
